@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordchain Harvest — a word-chain harvest game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-start" class="screen">
+    <div class="logo">🌾</div>
+    <h1>Wordchain Harvest</h1>
+    <p class="tagline">Spell words. Chain them. Harvest the field.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Spell a word</strong> of 3 or more letters by clicking tiles on the 4×4 field — or just type the letters on your keyboard.</li>
+        <li><strong>Press Enter</strong> (or the Harvest button) to submit it. Good words are harvested: their letters vanish and fresh letters rain down to refill the field.</li>
+        <li><strong>The chain twist:</strong> every word after your first must <strong>start with the last letter of the previous word</strong>. The big chain letter at the top tells you which letter you need next.</li>
+        <li><strong>Score:</strong> each word earns (letters)² × your chain length. Longer words and longer chains pay far more — a 6-letter word on chain ×4 is worth 144 points.</li>
+        <li>You have <strong>90 seconds</strong>. How long a chain can you grow before the sun sets?</li>
+      </ol>
+      <h2>Controls</h2>
+      <p class="controls">
+        Click a tile to pick its letter · click a picked tile again to undo it ·
+        Type letters to pick them · <kbd>Backspace</kbd> undoes the last letter ·
+        <kbd>Enter</kbd> harvests the word · <kbd>Esc</kbd> clears your word
+      </p>
+    </div>
+
+    <button id="btn-start" class="big-btn">▶ Start harvesting</button>
+    <p class="fine">No sign-up, no network, no sound — just you and the field.</p>
+  </section>
+
+  <!-- ============ PLAYING SCREEN ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box">
+        <span class="hud-label">Score</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-box chain-box">
+        <span class="hud-label">Next word must start with</span>
+        <span id="hud-chain" class="chain-letter">—</span>
+        <span id="hud-chain-count" class="chain-count">chain ×1</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Time left</span>
+        <span id="hud-time" class="hud-value">90</span>
+      </div>
+    </header>
+
+    <div class="timebar"><div id="timebar-fill"></div></div>
+
+    <div id="grid" class="grid" aria-label="Letter field"></div>
+
+    <div class="current">
+      <span class="current-label">Your word:</span>
+      <span id="current-word" class="current-word">—</span>
+      <button id="btn-clear" class="small-btn" title="Clear (Esc)">Clear</button>
+      <button id="btn-submit" class="small-btn harvest-btn" title="Harvest (Enter)">🌾 Harvest</button>
+    </div>
+
+    <p id="feedback" class="feedback">Pick letters to spell a word of 3+ letters.</p>
+
+    <div class="played">
+      <h3>Harvested words <span id="played-count">(0)</span></h3>
+      <ul id="played-list"></ul>
+    </div>
+  </section>
+
+  <!-- ============ END SCREEN ============ -->
+  <section id="screen-end" class="screen hidden">
+    <div class="logo">🌅</div>
+    <h1>Sunset on the field</h1>
+    <p class="tagline">Time is up — here is your harvest.</p>
+
+    <div class="results">
+      <div class="result-box big">
+        <span class="hud-label">Final score</span>
+        <span id="end-score" class="hud-value">0</span>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <span class="hud-label">Best chain</span>
+          <span id="end-chain" class="hud-value">0</span>
+        </div>
+        <div class="result-box">
+          <span class="hud-label">Words harvested</span>
+          <span id="end-words" class="hud-value">0</span>
+        </div>
+        <div class="result-box">
+          <span class="hud-label">Longest word</span>
+          <span id="end-longest" class="hud-value">—</span>
+        </div>
+      </div>
+      <div class="played">
+        <h3>Your words</h3>
+        <ul id="end-list"></ul>
+      </div>
+      <p id="end-verdict" class="verdict"></p>
+    </div>
+
+    <button id="btn-again" class="big-btn">↻ Play again</button>
+  </section>
+
+</main>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
